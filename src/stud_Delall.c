@@ -12,5 +12,5 @@ void stud_Delall(struct student **head) {
     }
 
     *head = NULL; // Set head pointer to NULL
-    printf("All records have been deleted.\n");
+    
 }

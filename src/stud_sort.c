@@ -1,88 +1,117 @@
 #include "student.h"
 
-struct student* ptr = NULL; // Head of the linked list
-
-// Function to insert a new student record
-void stud_sort(struct student *head) {
-    struct student *current = head;
-    struct student *index;
-    char tempName[100];
-    float tempPercentage;
-
-    for (current = head; current->next != NULL; current = current->next) {
-        for (index = current->next; index != NULL; index = index->next) {
-            if (strcmp(current->name, index->name) > 0) {
-                // Swap names
-                strcpy(tempName, current->name);
-                strcpy(current->name, index->name);
-                strcpy(index->name, tempName);
-
-                // Swap percentages
-                tempPercentage = current->percentage;
-                current->percentage = index->percentage;
-                index->percentage = tempPercentage;
-            }
+void stud_sort(struct student **ptr)
+{
+    if(*ptr==0)
+    {
+        printf("*******No records found*********\n");
+        return;
+    }
+    printf("N/n : Sort with name\n"
+"P/p : Sort with percentage\n");
+    char ch;
+    scanf(" %c",&ch);
+    ch=tolower(ch);
+    switch(ch)
+    {
+        case 'n':
+        {
+            sort_name(ptr);
+            break;
         }
+        case 'p':
+        {
+            sort_percentage(ptr);
+            break;
+        }
+        default:
+        printf("INVALID CHOICE\n");
     }
 }
 
-// Function to sort by name
-void sortByName() {
-    if (ptr == NULL) return;
+void sort_name(struct student **ptr)
+{
+    struct student *temp, *next, *prev;
+    int c, k, swapped;
 
-    struct student* current;
-    struct student* index;
-    char tempName[100];
-    float tempPercentage;
+    c = countNode(*ptr);
 
-    for (current = ptr; current->next != NULL; current = current->next) {
-        for (index = current->next; index != NULL; index = index->next) {
-            if (strcmp(current->name, index->name) > 0) {
-                // Swap names
-                strcpy(tempName, current->name);
-                strcpy(current->name, index->name);
-                strcpy(index->name, tempName);
+    for(k = 0; k < c - 1; k++)
+    {
+        temp = *ptr;
+        prev = NULL;
+        swapped = 0;
 
-                // Swap percentages
-                tempPercentage = current->percentage;
-                current->percentage = index->percentage;
-                index->percentage = tempPercentage;
+        while(temp->next)
+        {
+            next = temp->next;
+
+            if(strcmp(temp->name, next->name) > 0)
+            {
+                temp->next = next->next;
+                next->next = temp;
+
+                if(prev == NULL)
+                    *ptr = next;
+                else
+                    prev->next = next;
+
+                prev = next;
+                swapped = 1;
+            }
+            else
+            {
+                prev = temp;
+                temp = temp->next;
             }
         }
+
+        if(swapped == 0)
+            break;
     }
+    printf("Records sorted by name successfully\n");
 }
 
-// Function to sort by percentage (descending)
-void sortByPercentage() {
-    if (ptr == NULL) return;
 
-    struct student* current;
-    struct student* index;
-    char tempName[100];
-    float tempPercentage;
+void sort_percentage(struct student **ptr)
+{
+    struct student *temp, *next, *prev;
+    int c, k, swapped;
 
-    for (current = ptr; current->next != NULL; current = current->next) {
-        for (index = current->next; index != NULL; index = index->next) {
-            if (current->percentage < index->percentage) {
-                // Swap names
-                strcpy(tempName, current->name);
-                strcpy(current->name, index->name);
-                strcpy(index->name, tempName);
+    c = countNode(*ptr);
 
-                // Swap percentages
-                tempPercentage = current->percentage;
-                current->percentage = index->percentage;
-                index->percentage = tempPercentage;
+    for(k = 0; k < c - 1; k++)
+    {
+        temp = *ptr;
+        prev = NULL;
+        swapped = 0;
+
+        while(temp->next)
+        {
+            next = temp->next;
+
+            if(temp->percentage < next->percentage)
+            {
+                temp->next = next->next;
+                next->next = temp;
+
+                if(prev == NULL)
+                    *ptr = next;
+                else
+                    prev->next = next;
+
+                prev = next;
+                swapped = 1;
+            }
+            else
+            {
+                prev = temp;
+                temp = temp->next;
             }
         }
-    }
-}
 
-// Function to display the student records
-void displayStudents() {
-    struct student* current = ptr;
-    while (current != NULL) {
-        printf("Name: %s, Percentage: %.2f\n", current->name, current->percentage);
-        current = current->next;
+        if(swapped == 0)
+            break;
     }
+    printf("Records sorted by percentage successfully\n");
 }

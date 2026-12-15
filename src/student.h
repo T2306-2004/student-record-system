@@ -16,11 +16,14 @@ struct student
     void stud_show(struct student *);
     void stud_mod(struct student **);
     void stud_save(struct student *);
-    void stud_sort(struct student *);
+    void stud_sort(struct student **);
     void stud_Delall(struct student **);
     void reverse_list(struct student **);
     int countNode(struct student *);
     void read_file(struct student **);
+    void sort_name(struct student **);
+    void sort_percentage(struct student **);
+    void stud_exit(struct student **);    
 
 
 

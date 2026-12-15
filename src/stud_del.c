@@ -60,6 +60,8 @@ void stud_del(struct student **headptr) {
         printf("Enter name to delete: ");
         scanf("%s", name);*/
         delete_by_name(headptr);
+        delete_by_roll(headptr);
+
         // Further implementation needed to delete by roll number after displaying names
     } else {
         printf("Invalid choice.\n");

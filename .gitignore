@@ -2,3 +2,5 @@
 *.o
 *.out
 .DS_Store
+student
+student.dat

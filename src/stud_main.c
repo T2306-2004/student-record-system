@@ -2,10 +2,24 @@
 
 int main()
 {
-struct student *headptr=0;
+/*struct student *headptr=0;
 int c;
 char ch;
-read_file(&headptr);
+//read_file(&headptr);*/
+    struct student *headptr = 0;
+    int c;
+    char ch;
+
+    printf("Program started\n");
+    fflush(stdout);
+
+    printf("Calling read_file\n");
+    fflush(stdout);
+
+    read_file(&headptr);
+
+    printf("read_file completed\n");
+    fflush(stdout);
 while(1){
 printf(" ******** STUDENT RECORD MENU ******** \n");
 printf("a/A : Add new record\n"
@@ -25,10 +39,13 @@ printf("a/A : Add new record\n"
     case 's':stud_show(headptr);break;
     case 'm':stud_mod(&headptr);break;
     case 'v':stud_save(headptr);break;
-    case 'l':stud_Delall(&headptr);break;
+    case 'l':stud_Delall(&headptr);
+    printf("All records have been deleted.\n");
+    break;
+
     case 'r':reverse_list(&headptr);break;
-    case 't':stud_sort(headptr);break;
-    case 'e':exit(0);
+    case 't':stud_sort(&headptr);break;
+    case 'e':stud_exit(&headptr);break;
     default:printf("Invalid choice\n");
   }
 

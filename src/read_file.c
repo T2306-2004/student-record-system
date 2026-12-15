@@ -1,49 +1,61 @@
+
 #include "student.h"
+
 void read_file(struct student **ptr)
 {
-    struct student *new;
-    //new=(struct student *)smalloc(sizeof(struct student));
-   
-    FILE *fp=fopen("student.dat","r");
-    if(fp==0)
+    struct student *new, *last;
+    int ret;
+
+    FILE *fp = fopen("student.dat", "r");
+
+    if (fp == NULL)
     {
-       // printf("file not found\n");
+        printf("File not found\n");
         return;
     }
-    while(1)
+
+    while (1)
     {
-        new=malloc(sizeof(struct student));
-         if(new==0)
+        new = malloc(sizeof(struct student));
+
+        if (new == NULL)
         {
-            fclose(fp);
             printf("Memory allocation failed\n");
+            fclose(fp);
             return;
         }
-        if(fscanf(fp,"%d %s %f",&new->rollno,new->name,&new->percentage)==EOF)
+
+        ret = fscanf(fp, "%d %49s %f",
+                     &new->rollno,
+                     new->name,
+                     &new->percentage);
+
+        if (ret != 3)
         {
             free(new);
+
+            if (ret != EOF)
+                printf("Invalid data in student.dat\n");
+
             break;
         }
-    
-        new->next=0;
-        if(*ptr==0)
+
+        new->next = NULL;
+
+        if (*ptr == NULL)
         {
-            *ptr=new;
+            *ptr = new;
         }
         else
         {
-            struct student *last;
-            last=*ptr;
-            while(last->next)
-            last=last->next;
-            last->next=new;
-        }/*
-        new=(sll *)malloc(sizeof(sll));
-        if(new==0)
-        {
-            printf("Memory allocation failed\n");
-            return;
-        }*/
+            last = *ptr;
+
+            while (last->next != NULL)
+                last = last->next;
+
+            last->next = new;
+        }
     }
+
     fclose(fp);
 }

@@ -41,6 +41,11 @@ void stud_mod(struct student **ptr)
         case 'n':
             printf("Enter name:\n");
             scanf(" %49[^\n]", search_name);
+            if(strlen(search_name) == 0)
+            {
+                printf("Invalid name input\n");
+                return;
+            }
 
             for (temp = *ptr; temp != NULL; temp = temp->next)
             {
@@ -86,6 +91,11 @@ void stud_mod(struct student **ptr)
         case 'p':
             printf("Enter percentage:\n");
             scanf("%f", &search_percentage);
+            if(search_percentage < 0.0 || search_percentage > 100.0)
+            {
+                printf("Invalid percentage input\n");
+                return;
+            }
 
             for (temp = *ptr; temp != NULL; temp = temp->next)
             {
@@ -145,9 +155,19 @@ void stud_mod(struct student **ptr)
 
     printf("Enter updated name:\n");
     scanf(" %49[^\n]", target->name);
+    if(strlen(target->name) == 0)
+    {
+        printf("Invalid name input\n");
+        return;
+    }
 
     printf("Enter updated percentage:\n");
     scanf("%f", &target->percentage);
+    if(target->percentage < 0.0 || target->percentage > 100.0)
+    {
+        printf("Invalid percentage input\n");
+        return;
+    }
 
     printf("Record modified successfully\n");
 }

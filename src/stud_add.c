@@ -41,9 +41,21 @@ void stud_add(struct student **ptr)
 
     printf("Enter student's name: ");
     scanf(" %[^\n]", new_node->name);
+    if(strlen(new_node->name) == 0)
+    {
+        printf("Invalid name input\n");
+        free(new_node);
+        return;
+    }
 
     printf("Enter percentage: ");
     scanf("%f", &new_node->percentage);
+    if(new_node->percentage < 0.0 || new_node->percentage > 100.0)
+    {
+        printf("Invalid percentage input\n");
+        free(new_node);
+        return;
+    }
 
     new_node->next = *ptr;
     *ptr = new_node;

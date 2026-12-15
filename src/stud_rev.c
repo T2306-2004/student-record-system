@@ -1,17 +1,30 @@
+
 #include "student.h"
-void reverse_list(struct student **ptr) {
-    if(ptr==0)
+
+void reverse_list(struct student **ptr)
+{
+    struct student *prev = NULL;
+    struct student *current = *ptr;
+    struct student *next = NULL;
+
+    if (*ptr == NULL)
     {
-        printf("No records to reverse\n");
+        printf("No records available to reverse\n");
         return;
     }
-    struct student *t;
-    int i,j,c=countNode(*ptr);
-    for(i=0;i<c;i++)
+
+    while (current != NULL)
     {
-        t=*ptr;
-        for(j=0;j<c-1-i;j++)
-        t=t->next;
-        printf("%d\t%s\t%.2f\n",t->rollno,t->name,t->percentage);
+        next = current->next;
+
+        current->next = prev;
+
+        prev = current;
+
+        current = next;
     }
+
+    *ptr = prev;
+
+    printf("Linked list reversed successfully\n");
 }

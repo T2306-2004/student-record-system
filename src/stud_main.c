@@ -2,10 +2,6 @@
 
 int main()
 {
-/*struct student *headptr=0;
-int c;
-char ch;
-//read_file(&headptr);*/
     struct student *headptr = 0;
     int c;
     char ch;

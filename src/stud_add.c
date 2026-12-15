@@ -10,7 +10,7 @@ void stud_add(struct student **ptr)
     if (ptr == NULL)
         return;
 
-    /* Find the smallest positive roll number not already in use. */
+    
     while (1)
     {
         used = 0;

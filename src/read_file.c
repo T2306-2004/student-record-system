@@ -2,7 +2,7 @@
 void read_file(struct student **ptr)
 {
     struct student *new;
-    //new=(struct student *)malloc(sizeof(struct student));
+    //new=(struct student *)smalloc(sizeof(struct student));
    
     FILE *fp=fopen("student.dat","r");
     if(fp==0)
@@ -15,11 +15,16 @@ void read_file(struct student **ptr)
         new=malloc(sizeof(struct student));
          if(new==0)
         {
+            fclose(fp);
             printf("Memory allocation failed\n");
             return;
         }
         if(fscanf(fp,"%d %s %f",&new->rollno,new->name,&new->percentage)==EOF)
+        {
+            free(new);
             break;
+        }
+    
         new->next=0;
         if(*ptr==0)
         {
